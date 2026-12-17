@@ -104,6 +104,12 @@ export function PlanFormModal({
           </div>
         </div>
 
+        {editing && (
+          <div className="mt-4 rounded-xl bg-primary-soft/70 px-3.5 py-2.5 text-xs text-fg-2 ring-1 ring-primary/15">
+            Changes to price, duration, or name only apply to new purchases — customers who already bought this plan keep their original price and duration.
+          </div>
+        )}
+
         <div className="mt-5 space-y-4">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-fg-2">Plan name</span>

@@ -55,7 +55,12 @@ export function PlansManager() {
     try {
       const next = !plan.isActive;
       await setActive(plan.id, next);
-      setNotice({ text: `${plan.name} ${next ? "activated" : "deactivated"}`, tone: "ok" });
+      setNotice({
+        text: next
+          ? `${plan.name} activated — now visible on the website`
+          : `${plan.name} deactivated — hidden from the website; existing subscribers keep their access`,
+        tone: "ok",
+      });
     } catch (err) {
       setNotice({ text: err instanceof Error ? err.message : "Couldn't update the plan", tone: "error" });
     } finally {
