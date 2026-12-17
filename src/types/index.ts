@@ -101,8 +101,10 @@ export interface Provider {
   /** null when the provider hasn't said. */
   experienceYears: number | null;
   monthlySalary?: number;
+  hourlyRate?: number;
   preferredJob: string;
   duration: string;
+  workingHours: string;
   availability: string;
   jobDescription: string;
   lastJob?: LastJob;
@@ -162,8 +164,10 @@ export interface UpdateProviderInput {
   whatsappNumber: string;
   experienceYears: number | null;
   monthlySalary: number | null;
-  /** Job type: Part-time, Full-time or Flexible. */
+  hourlyRate: number | null;
+  /** Job type: Part-time, Hourly, Full-day or Flexible. */
   duration: string;
+  workingHours: string;
   languages: string[];
   education: string;
   jobDescription: string;

@@ -26,7 +26,8 @@ function ageFromDob(dob: string) {
   if (t.getMonth() < d.getMonth() || (t.getMonth() === d.getMonth() && t.getDate() < d.getDate())) a -= 1;
   return String(a);
 }
-const JOB_TYPES = ["Full-time", "Part-time"];
+const JOB_TYPES = ["Part-time", "Hourly", "Full-day", "Flexible"];
+const HOUR_PRESETS = ["1-2 hours", "2-4 hours", "4-6 hours", "8-10 hours"];
 const EDUCATION = [
   "No formal education",
   "Primary school",
@@ -118,7 +119,9 @@ export function ProviderEditForm({
     stayPreference: provider.stayPreference,
     experienceYears: provider.experienceYears,
     monthlySalary: provider.monthlySalary ?? null,
-    duration: provider.duration,
+    hourlyRate: provider.hourlyRate ?? null,
+    duration: provider.duration === "Full-time" ? "Full-day" : provider.duration,
+    workingHours: provider.workingHours,
     languages: provider.languages,
     education: provider.education,
     jobDescription: provider.jobDescription,
@@ -283,17 +286,24 @@ export function ProviderEditForm({
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle">years</span>
             </div>
           </Field>
-          <Field label="Expected salary">
+          <Field label="Expected monthly salary">
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-2">{country.currencySymbol}</span>
               <input type="number" min={0} className={`${inputClass} ${country.currencySymbol.length > 2 ? "pl-12" : "pl-7"} pr-16`} value={form.monthlySalary ?? ""} onChange={(e) => set("monthlySalary", numberOrNull(e.target.value))} />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle">/ month</span>
             </div>
           </Field>
+          <Field label="Hourly rate (optional)" hint="Fill this if they charge per hour">
+            <div className="relative">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-2">{country.currencySymbol}</span>
+              <input type="number" min={0} className={`${inputClass} ${country.currencySymbol.length > 2 ? "pl-12" : "pl-7"} pr-16`} value={form.hourlyRate ?? ""} onChange={(e) => set("hourlyRate", numberOrNull(e.target.value))} />
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle">/ hour</span>
+            </div>
+          </Field>
 
           <div className="sm:col-span-2">
-            <span className="mb-1.5 block text-xs font-medium text-fg-2">Duration</span>
-            <div role="radiogroup" aria-label="Duration" className="grid grid-cols-2 gap-2">
+            <span className="mb-1.5 block text-xs font-medium text-fg-2">Work schedule</span>
+            <div role="radiogroup" aria-label="Work schedule" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {JOB_TYPES.map((t) => {
                 const on = form.duration === t;
                 return (
@@ -314,6 +324,35 @@ export function ProviderEditForm({
                 );
               })}
             </div>
+          </div>
+
+          <div className="sm:col-span-2">
+            <Field label="Working hours per day (e.g. 2-4 hours)" hint="Pick a quick preset or type exact hours">
+              <div className="mb-2 flex flex-wrap gap-2">
+                {HOUR_PRESETS.map((preset) => {
+                  const on = form.workingHours.toLowerCase() === preset.toLowerCase();
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => set("workingHours", on ? "" : preset)}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-xs font-semibold ring-1 transition",
+                        on ? "bg-primary text-primary-foreground ring-primary" : "bg-surface text-fg-2 ring-border hover:bg-surface-2",
+                      )}
+                    >
+                      {preset}
+                    </button>
+                  );
+                })}
+              </div>
+              <input
+                className={inputClass}
+                placeholder="e.g. 2-4 hours, 3 hours morning"
+                value={form.workingHours}
+                onChange={(e) => set("workingHours", e.target.value)}
+              />
+            </Field>
           </div>
 
           <div className="sm:col-span-2">

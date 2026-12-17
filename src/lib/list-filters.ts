@@ -45,6 +45,14 @@ export const providerSorts: { value: ProviderSort; label: string }[] = [
   { value: "experience", label: "Most experience" },
 ];
 
+export type ScheduleOption = "Part-time" | "Hourly" | "Full-day" | "Flexible";
+export const scheduleOptions: { value: ScheduleOption; label: string }[] = [
+  { value: "Part-time", label: "Part-time" },
+  { value: "Hourly", label: "Hourly" },
+  { value: "Full-day", label: "Full-day" },
+  { value: "Flexible", label: "Flexible" },
+];
+
 /**
  * The provider list filters. They are only *sent* to the API (see providerListQuery); the backend does the
  * filtering and sorting, so the list is always the live data for exactly these keys.
@@ -55,6 +63,7 @@ export interface ProviderFilters {
   gender: "any" | "Male" | "Female";
   experience: ExperienceBucket[];
   stay: string[];
+  schedule: ScheduleOption[];
   applied: DatePreset;
   sort: ProviderSort;
 }
@@ -65,6 +74,7 @@ export const defaultProviderFilters: ProviderFilters = {
   gender: "any",
   experience: [],
   stay: [],
+  schedule: [],
   applied: "any",
   sort: "newest",
 };
@@ -85,6 +95,7 @@ export function providerListQuery(
   if (f.gender !== "any") params.set("gender", f.gender);
   if (f.experience.length) params.set("experience", f.experience.join(","));
   if (f.stay.length) params.set("stay", f.stay.join(","));
+  if (f.schedule.length) params.set("duration", f.schedule.join(","));
   if (f.applied !== "any") params.set("applied", f.applied);
   return params.toString();
 }
@@ -101,6 +112,7 @@ export function describeProviderFilters(
     chips.push({ key: `exp-${e}`, label: experienceBuckets.find((b) => b.value === e)!.label, clear: (cur) => ({ experience: cur.experience.filter((x) => x !== e) }) }),
   );
   f.stay.forEach((k) => chips.push({ key: `stay-${k}`, label: stayLabel(k), clear: (cur) => ({ stay: cur.stay.filter((x) => x !== k) }) }));
+  f.schedule.forEach((s) => chips.push({ key: `schedule-${s}`, label: s, clear: (cur) => ({ schedule: cur.schedule.filter((x) => x !== s) }) }));
   if (f.applied !== "any") chips.push({ key: "applied", label: `Applied: ${presetLabel(f.applied)}`, clear: { applied: "any" } });
   return chips;
 }

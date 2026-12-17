@@ -13,6 +13,7 @@ import {
   describeProviderFilters,
   experienceBuckets,
   providerSorts,
+  scheduleOptions,
   type ProviderFilters,
 } from "@/lib/list-filters";
 import { PAGE_SIZE, useProviderList } from "./useProviderList";
@@ -159,6 +160,15 @@ export function ProvidersTable({ status }: { status: ProviderStatus }) {
                 <PillRow>
                   {STAY_OPTIONS.map((o) => (
                     <Pill key={o.key} active={filters.stay.includes(o.key)} onClick={() => patch({ stay: toggle(filters.stay, o.key) })}>
+                      {o.label}
+                    </Pill>
+                  ))}
+                </PillRow>
+              </FilterGroup>
+              <FilterGroup label="Work schedule">
+                <PillRow>
+                  {scheduleOptions.map((o) => (
+                    <Pill key={o.value} active={filters.schedule.includes(o.value)} onClick={() => patch({ schedule: toggle(filters.schedule, o.value) })}>
                       {o.label}
                     </Pill>
                   ))}

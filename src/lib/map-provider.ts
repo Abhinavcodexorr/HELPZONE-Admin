@@ -29,8 +29,10 @@ export interface BackendProvider {
   certificate?: string;
   experienceYears?: number;
   monthlySalary?: number | null;
+  hourlyRate?: number | null;
   preferredJob?: string;
   duration?: string;
+  workingHours?: string;
   availability?: string;
   jobDescription?: string;
   lastWorkingExperience?: Partial<LastJob>;
@@ -134,8 +136,10 @@ export function mapToProvider(provider: BackendProvider): Provider {
     certificate: provider.certificate ?? "",
     experienceYears: provider.experienceYears ?? null,
     monthlySalary: provider.monthlySalary ?? undefined,
+    hourlyRate: provider.hourlyRate ?? undefined,
     preferredJob: provider.preferredJob ?? "",
     duration: provider.duration ?? "",
+    workingHours: provider.workingHours ?? "",
     availability: provider.availability ?? "",
     jobDescription: provider.jobDescription ?? "",
     lastJob: mapLastJob(provider.lastWorkingExperience),

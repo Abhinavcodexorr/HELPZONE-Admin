@@ -168,7 +168,7 @@ export function ProviderDetailView({
   const docs = p.documents.filter((d) => d.image);
   const job = p.lastJob;
   const jobFilled = (job ? Object.values(job).some((v) => !isEmpty(v)) : false) || !!p.jobDescription;
-  const hasWork = p.experienceYears !== null || p.monthlySalary !== undefined || !!p.duration || p.languages.length > 0 || p.skills.length > 0 || !!p.education;
+  const hasWork = p.experienceYears !== null || p.monthlySalary !== undefined || p.hourlyRate !== undefined || !!p.duration || !!p.workingHours || p.languages.length > 0 || p.skills.length > 0 || !!p.education;
   const canAct = p.status === "pending" || p.status === "verification";
 
   return (
@@ -277,11 +277,18 @@ export function ProviderDetailView({
         <div className="space-y-5 lg:col-span-2">
           {hasWork && (
             <Section icon={Briefcase} title="Work & experience" tone="bg-accent-soft text-accent">
-              {(p.experienceYears !== null || p.monthlySalary !== undefined || p.duration || p.education) && (
+              {(p.experienceYears !== null || p.monthlySalary !== undefined || p.hourlyRate !== undefined || p.duration || p.workingHours || p.education) && (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {p.experienceYears !== null && <Stat icon={GraduationCap} label="Experience" value={`${p.experienceYears} ${p.experienceYears === 1 ? "year" : "years"}`} />}
                   {p.monthlySalary !== undefined && <Stat icon={Wallet} label="Expected salary" value={`${formatRupees(p.monthlySalary)} / mo`} />}
-                  {p.duration && <Stat icon={CalendarClock} label="Duration" value={p.duration} />}
+                  {p.hourlyRate !== undefined && <Stat icon={Wallet} label="Hourly rate" value={`${formatRupees(p.hourlyRate)} / hr`} />}
+                  {(p.duration || p.workingHours) && (
+                    <Stat
+                      icon={CalendarClock}
+                      label="Work schedule"
+                      value={[p.duration === "Full-time" ? "Full-day" : p.duration, p.workingHours].filter(Boolean).join(" · ")}
+                    />
+                  )}
                   {p.education && <Stat icon={BookOpen} label="Education" value={p.education} />}
                 </div>
               )}

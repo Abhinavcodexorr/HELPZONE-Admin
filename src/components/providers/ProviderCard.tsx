@@ -187,8 +187,13 @@ export function ProviderCard({
           ) : null}
         </div>
 
-        {p.stayPreference.length > 0 && (
+        {(p.stayPreference.length > 0 || p.duration || p.workingHours) && (
           <div className="mt-3 flex flex-wrap gap-1.5">
+            {(p.duration || p.workingHours) && (
+              <span className="rounded-full bg-info-soft px-2.5 py-0.5 text-[11px] font-semibold text-info">
+                {[p.duration === "Full-time" ? "Full-day" : p.duration, p.workingHours].filter(Boolean).join(" · ")}
+              </span>
+            )}
             {p.stayPreference.map((k) => (
               <span key={k} className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-semibold text-warning">
                 {stayLabel(k)}
