@@ -85,6 +85,8 @@ export interface Provider {
   city: string;
   state: string;
   mobileNumber: string;
+  countryCode?: string;
+  country?: string;
   whatsappNumber: string;
   email: string;
   age?: number;
@@ -155,6 +157,8 @@ export interface UpdateProviderInput {
   area: string;
   pincode: string;
   mobileNumber: string;
+  countryCode?: string;
+  country?: string;
   whatsappNumber: string;
   experienceYears: number | null;
   monthlySalary: number | null;

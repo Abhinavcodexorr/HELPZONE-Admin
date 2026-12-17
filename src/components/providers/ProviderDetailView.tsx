@@ -158,8 +158,13 @@ export function ProviderDetailView({
   const place = [p.city !== "—" ? p.city : "", p.area].filter(Boolean).join(" · ");
   const region = [p.state, p.pincode].filter(Boolean).join(" · ");
   const phoneOk = p.mobileNumber !== "—";
+  const dialDigits = digitsOnly(p.countryCode || "") || (p.country === "AE" ? "971" : p.country === "AU" ? "61" : "91");
   const waDigits = digitsOnly(p.whatsappNumber === "—" ? "" : p.whatsappNumber);
-  const waNumber = waDigits.length === 10 ? `91${waDigits}` : waDigits;
+  const waNumber = waDigits
+    ? waDigits.startsWith(dialDigits) || waDigits.length > 10
+      ? waDigits
+      : `${dialDigits}${waDigits.replace(/^0+/, "")}`
+    : "";
   const docs = p.documents.filter((d) => d.image);
   const job = p.lastJob;
   const jobFilled = (job ? Object.values(job).some((v) => !isEmpty(v)) : false) || !!p.jobDescription;
@@ -238,7 +243,7 @@ export function ProviderDetailView({
 
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               {phoneOk && (
-                <a href={`tel:${p.mobileNumber}`} title={`Call ${p.mobileNumber}`} aria-label="Call" className="flex h-10 w-10 items-center justify-center rounded-full bg-success-soft text-success ring-1 ring-border transition hover:bg-success hover:text-white active:scale-90">
+                <a href={`tel:${p.countryCode && !p.mobileNumber.startsWith("+") ? `${p.countryCode}${p.mobileNumber}` : p.mobileNumber}`} title={`Call ${p.mobileNumber}`} aria-label="Call" className="flex h-10 w-10 items-center justify-center rounded-full bg-success-soft text-success ring-1 ring-border transition hover:bg-success hover:text-white active:scale-90">
                   <Phone className="h-[18px] w-[18px]" />
                 </a>
               )}
@@ -396,7 +401,7 @@ export function ProviderDetailView({
           <Section icon={MapPin} title="Contact & location" tone="bg-success-soft text-success">
             <dl className="space-y-4">
               <Detail label="Email" value={p.email} />
-              <Detail label="Mobile" value={phoneOk ? p.mobileNumber : undefined} />
+              <Detail label="Mobile" value={phoneOk ? (p.countryCode && !p.mobileNumber.startsWith("+") ? `${p.countryCode} ${p.mobileNumber}` : p.mobileNumber) : undefined} />
               <Detail label="WhatsApp" value={p.whatsappNumber} />
               <Detail label="City" value={p.city} />
               <Detail label="Area" value={p.area} />

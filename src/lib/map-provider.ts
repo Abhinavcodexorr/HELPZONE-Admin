@@ -15,6 +15,8 @@ export interface BackendProvider {
   area?: string;
   pincode?: string;
   mobileNumber?: string;
+  countryCode?: string;
+  country?: string;
   whatsappNumber?: string;
   age?: number;
   dateOfBirth?: string;
@@ -117,6 +119,8 @@ export function mapToProvider(provider: BackendProvider): Provider {
     area: provider.area || "",
     pincode: provider.pincode || "",
     mobileNumber: provider.mobileNumber || "—",
+    countryCode: provider.countryCode || "",
+    country: provider.country || "",
     whatsappNumber: provider.whatsappNumber || "—",
     email: provider.email ?? "",
     age: provider.age,

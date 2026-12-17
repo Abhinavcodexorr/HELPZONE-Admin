@@ -16,6 +16,7 @@ export interface CountryInfo {
 const FALLBACK_COUNTRIES: CountryInfo[] = [
   { code: "IN", name: "India", currencyCode: "INR", currencySymbol: "₹", dialCode: "+91", timezone: "Asia/Kolkata", locale: "en-IN", isActive: true },
   { code: "AU", name: "Australia", currencyCode: "AUD", currencySymbol: "$", dialCode: "+61", timezone: "Australia/Sydney", locale: "en-AU", isActive: true },
+  { code: "AE", name: "UAE", currencyCode: "AED", currencySymbol: "AED", dialCode: "+971", timezone: "Asia/Dubai", locale: "en-AE", isActive: true },
 ];
 
 /** Every country (active and not) the platform has. */

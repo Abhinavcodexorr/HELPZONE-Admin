@@ -15,10 +15,16 @@ export function flagEmoji(code: string): string {
 
 // Money is formatted in the currency of the country the admin is working in. The country context sets
 // this when the panel loads, so every price and salary on screen follows the selected country.
+const LOCALE_BY_CURRENCY: Record<string, string> = {
+  INR: "en-IN",
+  AUD: "en-AU",
+  AED: "en-AE",
+};
+
 let active = { currency: "INR", locale: "en-IN" };
 
 export function setActiveCurrency(currency: string, locale?: string) {
-  active = { currency, locale: locale || (currency === "AUD" ? "en-AU" : "en-IN") };
+  active = { currency, locale: locale || LOCALE_BY_CURRENCY[currency] || "en-IN" };
 }
 
 export function formatMoney(amount: number): string {

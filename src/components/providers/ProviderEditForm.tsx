@@ -239,10 +239,10 @@ export function ProviderEditForm({
           <Field label="Area">
             <input className={inputClass} value={form.area} onChange={(e) => set("area", e.target.value)} />
           </Field>
-          <Field label="Pincode">
+          <Field label={country.code === "AE" ? "PO Box" : country.code === "AU" ? "Postcode" : "Pincode"}>
             <input className={inputClass} value={form.pincode} onChange={(e) => set("pincode", e.target.value)} inputMode="numeric" maxLength={10} />
           </Field>
-          <Field label="State">
+          <Field label={country.code === "AE" ? "Emirate" : country.code === "AU" ? "State / Territory" : "State"}>
             <input className={inputClass} value={form.state} onChange={(e) => set("state", e.target.value)} />
           </Field>
         </div>
@@ -286,7 +286,7 @@ export function ProviderEditForm({
           <Field label="Expected salary">
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-2">{country.currencySymbol}</span>
-              <input type="number" min={0} className={`${inputClass} pl-7 pr-16`} value={form.monthlySalary ?? ""} onChange={(e) => set("monthlySalary", numberOrNull(e.target.value))} />
+              <input type="number" min={0} className={`${inputClass} ${country.currencySymbol.length > 2 ? "pl-12" : "pl-7"} pr-16`} value={form.monthlySalary ?? ""} onChange={(e) => set("monthlySalary", numberOrNull(e.target.value))} />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle">/ month</span>
             </div>
           </Field>
@@ -402,7 +402,7 @@ export function ProviderEditForm({
           <Field label="Salary">
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-fg-2">{country.currencySymbol}</span>
-              <input type="number" min={0} className={`${inputClass} pl-7 pr-12`} value={form.lastWorkingExperience.salary ?? ""} onChange={(e) => setJob("salary", numberOrNull(e.target.value))} />
+              <input type="number" min={0} className={`${inputClass} ${country.currencySymbol.length > 2 ? "pl-12" : "pl-7"} pr-12`} value={form.lastWorkingExperience.salary ?? ""} onChange={(e) => setJob("salary", numberOrNull(e.target.value))} />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle">/ mo</span>
             </div>
           </Field>
