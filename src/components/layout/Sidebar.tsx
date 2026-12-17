@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, Users, HardHat, Wrench, Award, Settings, LogOut, Loader2, ShieldCheck, ScrollText } from "lucide-react";
+import { LayoutDashboard, Users, HardHat, Wrench, Award, CreditCard, Settings, LogOut, Loader2, ShieldCheck, ScrollText } from "lucide-react";
 import { cn, displayNameFromEmail } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { signOut } from "@/lib/auth/client";
@@ -17,6 +17,7 @@ const nav = [
   { href: "/customers", label: "Customers", icon: Users, permission: "customers.view" },
   { href: "/services", label: "Services", icon: Wrench, permission: "services.view" },
   { href: "/plans", label: "Plans", icon: Award, permission: "plans.view" },
+  { href: "/subscriptions", label: "Subscriptions", icon: CreditCard, permission: "customers.view" },
   { href: "/audit-logs", label: "Audit log", icon: ScrollText, permission: "logs.view" },
 ];
 

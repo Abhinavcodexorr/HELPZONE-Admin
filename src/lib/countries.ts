@@ -3,6 +3,7 @@ export interface Country {
   name: string;
   currencyCode: string;
   currencySymbol: string;
+  dialCode?: string;
   locale?: string;
 }
 

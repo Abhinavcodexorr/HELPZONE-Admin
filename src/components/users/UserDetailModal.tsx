@@ -10,6 +10,7 @@ import { formatDate, formatDateTime, formatRupees, timeAgo } from "@/lib/utils";
 import { labelForCategory } from "@/lib/map-provider";
 import type { Subscription, User, UserDetail } from "@/types";
 import { useAccess } from "@/store/AccessContext";
+import { useCountry } from "@/store/CountryContext";
 
 const planTone: Record<Subscription["status"], "green" | "blue" | "gray" | "red"> = {
   active: "green",
@@ -81,6 +82,8 @@ export function UserDetailModal({
   onUnblock: () => void;
 }) {
   const { can } = useAccess();
+  const { country } = useCountry();
+  const dialDigits = (country.dialCode || "+91").replace(/\D/g, "");
   const [detail, setDetail] = useState<UserDetail | null>(null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -149,8 +152,8 @@ export function UserDetailModal({
                 <Phone className="h-3.5 w-3.5" /> Call
               </a>
             )}
-            {hasPhone && phoneDigits.length >= 10 && (
-              <a href={`https://wa.me/${phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits}`} target="_blank" rel="noreferrer" className={chipButton}>
+            {hasPhone && phoneDigits.length >= 8 && (
+              <a href={`https://wa.me/${phoneDigits.startsWith(dialDigits) && phoneDigits.length > 10 ? phoneDigits : `${dialDigits}${phoneDigits.replace(/^0+/, "")}`}`} target="_blank" rel="noreferrer" className={chipButton}>
                 WhatsApp
               </a>
             )}

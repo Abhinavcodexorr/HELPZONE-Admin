@@ -14,6 +14,7 @@ const PAGE_RULES: { prefix: string; permission: string }[] = [
   { prefix: "/customers", permission: "customers.view" },
   { prefix: "/services", permission: "services.view" },
   { prefix: "/plans", permission: "plans.view" },
+  { prefix: "/subscriptions", permission: "customers.view" },
   { prefix: "/audit-logs", permission: "logs.view" },
 ];
 
@@ -27,7 +28,7 @@ export function pathAllowed(pathname: string, permissions: readonly string[], ro
 
 /** Where to send someone who can't open the page they asked for (null = nothing at all). */
 export function firstAllowedPath(permissions: readonly string[], role: string): string | null {
-  const order = ["/dashboard", "/providers/new", "/customers", "/services", "/plans", "/audit-logs"];
+  const order = ["/dashboard", "/providers/new", "/customers", "/services", "/plans", "/subscriptions", "/audit-logs"];
   if (role === "superadmin") return "/dashboard";
   return order.find((p) => pathAllowed(p, permissions, role)) ?? "/settings";
 }
